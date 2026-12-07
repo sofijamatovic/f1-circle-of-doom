@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circle of Doom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: pit wall, mirno i hladno — samo ono sto strateg gleda u jednom pogledu
+   IDEA: timing ekran na zidu boksa; krug = jedan krug staze u vremenu
+   PICTURE: krug sa autima, pit lukom i ghost pozicijom posle stopa
+   COLOUR/TYPE: crna, Mercedes tirkizna za nase, zuta samo za SC; Titillium Web
+   LAYOUT: standings | krug | plan + savetnik */
+:root{color-scheme:dark;--bg:#06080a;--panel:#0d1114;--line:#1d2428;--dim:#6b767d;--ink:#e8ecee;--merc:#00D7B6;--sc:#ffd23f;--red:#ff3b47;--sel:#d6dadd}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "Titillium Web",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.app{display:grid;grid-template-columns:260px minmax(0,1fr) 300px;height:100vh;gap:0}
+@media(max-width:980px){.app{grid-template-columns:minmax(0,1fr);height:auto}.stand{order:2}.mid{order:1}.side{order:3}}
+h2{font-size:13px;font-weight:600;color:var(--dim);margin:0 0 8px;letter-spacing:.02em}
+</style>
+</head>
+<body>
+<div class="app">
+
+<style>
+.stand{background:var(--panel);border-right:1px solid var(--line);padding:16px 12px;overflow:auto}
+.st{width:100%;border-collapse:collapse;font-size:13.5px}
+.st th{font-weight:400;color:var(--dim);text-align:right;padding:0 4px 6px;font-size:12px}
+.st th:nth-child(2){text-align:left}
+.st td{padding:3px 4px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.st td.d{text-align:left}
+.st .bar{display:inline-block;width:3px;height:13px;margin-right:7px;vertical-align:-2px;border-radius:1px}
+.st tr.ours td{font-weight:700;background:#0f1d1b}
+.st tr.foc td{background:#1a2024;font-weight:700}
+.st tr.out td{color:#3d464b}
+.ty{display:inline-block;width:11px;height:11px;border-radius:50%;border:2.5px solid;vertical-align:-1px;margin-right:4px}
+.pitf{color:var(--sc);font-size:11px;font-weight:700}
+</style>
+<aside class="stand">
+  <h2 id="raceName">Standings</h2>
+  <table class="st"><thead><tr><th>#</th><th>Vozač</th><th>Stop</th><th>Guma</th><th>Gap</th></tr></thead><tbody id="stBody"></tbody></table>
+</aside>
+
+<style>
+.mid{display:flex;flex-direction:column;align-items:stretch;padding:10px 10px 6px}
+.fig{position:relative;flex:1;min-height:440px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{pointer-events:none;user-select:none}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;color:var(--dim);font-size:13px;padding-top:4px}
+.ctl button{background:transparent;color:var(--dim);border:1px solid var(--line);border-radius:6px;font:inherit;min-height:32px;min-width:38px;padding:0 10px;cursor:pointer}
+.ctl button[aria-pressed=true]{color:var(--ink);border-color:#3a454b}
+.ctl button:focus-visible,.plan:focus-visible{outline:2px solid var(--merc);outline-offset:2px}
+.ctl input[type=range]{width:min(320px,50vw);accent-color:#7c878d}
+.demo{color:#475157;font-size:12px;text-align:center;padding-top:4px}
+</style>
+<main class="mid">
+  <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Circle of doom: pozicije auta na krugu"></svg></div>
+  <div class="ctl">
+    <button id="play" aria-label="Pusti ili pauziraj">❚❚</button>
+    <span id="spd"></span>
+    <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Vreme trke">
+    <button id="rain" aria-pressed="false" title="Simulirana prognoza kiše">Kiša (sim.)</button>
+  </div>
+  <div class="demo" id="demo">Demo podaci — simulirani po scenariju LV GP 2026, nije zvanični timing. Prevuci svoj race.json bilo gde na stranicu.</div>
+</main>
+
+<style>
+.side{background:var(--panel);border-left:1px solid var(--line);padding:16px 14px;display:flex;flex-direction:column;gap:22px;overflow:auto}
+.plan{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin-bottom:8px;font:inherit;cursor:pointer}
+.plan b{display:block;font-size:15px}
+.plan span{font-size:13px;color:var(--dim)}
+.plan[aria-pressed=true]{background:var(--sel);color:#0b0e10;border-color:var(--sel)}
+.plan[aria-pressed=true] span{color:#3b4449}
+.al{border-left:3px solid var(--merc);background:#111619;border-radius:0 8px 8px 0;padding:9px 12px;margin-bottom:8px;font-size:14px}
+.al.p3{border-color:var(--red);background:#1c0f11}
+.al.p2{border-color:var(--sc)}
+.al small{display:block;color:var(--dim);font-size:12px;margin-top:2px}
+.none{color:#475157;font-size:13px}
+</style>
+<aside class="side">
+  <section><h2>Strategija</h2><div id="plans"></div></section>
+  <section><h2>Savetnik</h2><div id="alerts"></div></section>
+</aside>
+</div>
+
+<script id="race" type="application/json">__RACE__</script>
+<script>
+{
+let R = JSON.parse(document.getElementById('race').textContent);
+const OUR_TEAM = 'Mercedes';
+const STINT = {S:18, M:26, H:36, I:30, W:30};
+const TYC = {S:'#ff3b47', M:'#ffd23f', H:'#f2f2f2', I:'#3ccf5a', W:'#2f8cff'};
+// Planovi: krugovi stopa po vozacu; "sc" = cekaj SC u prozoru
+const PLANS = [
+  {id:'A', name:'Plan A', desc:'1 stop M→H · RUS L22, ANT L23', stops:{RUS:22, ANT:23}},
+  {id:'B', name:'Plan B', desc:'Undercut · ANT L18, RUS L20', stops:{ANT:18, RUS:20}},
+  {id:'C', name:'Plan C', desc:'Čekaj SC · stop pod SC, prozor L14–30', sc:[14,30]},
+];
+let sel = 'B', focus = null, ghostOn = {}, T = 0, playing = true, speed = 8, rainLap = null, last = performance.now();
+const SPEEDS = [1, 4, 8, 16, 60];
+let ours, byCode, tEnd;
+
+function init() {
+  byCode = Object.fromEntries(R.drivers.map(d => [d.code, d]));
+  ours = R.drivers.filter(d => d.team === OUR_TEAM).map(d => d.code);
+  if (!ours.length) ours = R.drivers.slice(0, 2).map(d => d.code);
+  ghostOn = Object.fromEntries(ours.map(c => [c, true]));
+  tEnd = Math.max(...Object.values(R.laps).map(a => a.length ? a[a.length-1].start + a[a.length-1].time : 0));
+  const l16 = (R.laps[ours[0]] || [])[15];
+  T = l16 ? l16.start : 0;
+  document.getElementById('raceName').textContent = R.meta.name || 'Standings';
+  document.getElementById('demo').style.display = R.meta.demo ? '' : 'none';
+  renderPlans();
+}
+
+/* ---------- stanje trke u trenutku T ---------- */
+function carAt(code, t) {
+  const L = R.laps[code] || [];
+  const dnfT = R.dnf && R.dnf[code];
+  if (!L.length || (R.dns || []).includes(code)) return null;
+  if (dnfT != null && t >= dnfT) return {code, dnf:true, p:-1};
+  let row = L[0], frac = 0;
+  if (t < L[0].start) { row = L[0]; frac = 0; }
+  else {
+    let i = L.findIndex(l => t < l.start + l.time);
+    if (i < 0) { row = L[L.length-1]; frac = 1; }
+    else { row = L[i]; frac = Math.max(0, (t - row.start) / row.time); }
+  }
+  const done = L.filter(l => l.pitIn && l.start + l.time * 0.9 <= t).length;
+  const inPit = (row.pitIn && frac > 0.9) || (row.pitOut && frac < 0.06);
+  return {code, lap:row.lap, frac, p:(row.lap - 1) + frac, comp:row.compound, age:row.tyreAge, stops:done, inPit, finished: frac >= 1 && row.lap === R.meta.totalLaps};
+}
+function statusAt(t) {
+  let s = 'GREEN';
+  for (const x of R.trackStatus || []) if (x.t <= t) s = x.status;
+  return s;
+}
+function refLap(leader, t) {
+  const L = (R.laps[leader] || []).filter(l => l.start + l.time <= t && !l.pitIn && !l.pitOut && l.time < 115 && l.lap > 1);
+  const r = L.slice(-3);
+  return r.length ? r.reduce((a, l) => a + l.time, 0) / r.length : 95.5;
+}
+function snapshot(t) {
+  const cars = R.drivers.map(d => carAt(d.code, t)).filter(Boolean);
+  const run = cars.filter(c => !c.dnf).sort((a, b) => b.p - a.p);
+  const out = cars.filter(c => c.dnf);
+  const lead = run[0];
+  const ref = refLap(lead.code, t);
+  const st = statusAt(t);
+  const loss = R.meta.pitLane + R.meta.pitStop;
+  const lossSC = loss * (R.meta.pitLossSCFactor || 0.55);
+  const curLoss = (st === 'SC' || st === 'VSC') ? lossSC : loss;
+  run.forEach((c, i) => { c.pos = i + 1; c.gap = (lead.p - c.p) * ref; });
+  return {run, out, lead, ref, st, loss, lossSC, curLoss, lap: Math.min(R.meta.totalLaps, Math.floor(lead.p) + 1)};
+}
+function ghost(S, c) {
+  const gp = c.p - S.curLoss / S.ref;
+  const others = S.run.filter(o => o.code !== c.code);
+  const ahead = others.filter(o => o.p > gp);
+  const behindCar = ahead.length ? ahead.reduce((a, b) => a.p < b.p ? a : b) : null;
+  return {gp, pos: ahead.length + 1, behind: behindCar ? behindCar.code : null};
+}
+
+/* ---------- savetnik: pravila ---------- */
+function alerts(S) {
+  const A = [];
+  const plan = PLANS.find(p => p.id === sel);
+  const sc = S.st === 'SC' || S.st === 'VSC';
+  for (const code of ours) {
+    const c = S.run.find(x => x.code === code);
+    if (!c) continue;
+    const g = ghost(S, c);
+    const exitTxt = `izlazi P${g.pos}${g.behind ? ' iza ' + g.behind : ''}`;
+    if (plan.stops && c.stops === 0 && plan.stops[code]) {
+      const d = plan.stops[code] - c.lap;
+      if (d === 0) A.push({p:3, t:`BOX BOX ${code} — ovaj krug`, s:`${plan.name} · ${exitTxt}`});
+      else if (d > 0 && d <= 2) A.push({p:2, t:`BOX ${code} za ${d} ${d === 1 ? 'krug' : 'kruga'}`, s:`${plan.name} · sad bi ${exitTxt}`});
+      else if (d < 0 && d > -6) A.push({p:2, t:`${code} nije stao po planu (L${plan.stops[code]})`, s:`razmotri prelazak na drugi plan`});
+    }
+    if (sc && c.stops === 0 && S.lap < R.meta.totalLaps - 4 && !c.inPit) {
+      const inWin = plan.sc && S.lap >= plan.sc[0] && S.lap <= plan.sc[1];
+      A.push({p:3, t:`${S.st}: jeftin stop — BOX ${code}`, s:`pit loss ${S.lossSC.toFixed(1)} s · ${exitTxt}${inWin ? ' · ' + plan.name : ''}`});
+    }
+    if (plan.sc && c.stops === 0 && !sc && S.lap === plan.sc[1] - 1)
+      A.push({p:2, t:`Prozor za SC se zatvara (L${plan.sc[1]})`, s:`${code}: pređi na Plan A ako SC ne izađe`});
+    const ahead = S.run[c.pos - 2], behind = S.run[c.pos];
+    if (behind && behind.gap - c.gap < 1.6 && behind.stops === c.stops && behind.age > 12 && !sc && !ours.includes(behind.code))
+      A.push({p:1, t:`Undercut pretnja: ${behind.code} ${(behind.gap - c.gap).toFixed(1)} s iza ${code}`, s:`${behind.code} ${behind.age} krugova na ${behind.comp}`});
+    if (ahead && !ours.includes(ahead.code) && c.gap - ahead.gap < 5 && ahead.age >= (STINT[ahead.comp] || 30) && !sc)
+      A.push({p:1, t:`${ahead.code} ${ahead.age} krugova na ${ahead.comp} — očekuj stop`, s:`${code}: razmotri stay out za čist vazduh`});
+  }
+  if (rainLap != null) {
+    const d = rainLap - S.lap;
+    const c = S.run.find(x => x.code === ours[0]);
+    const g = c ? ghost(S, c) : null;
+    if (d > 0 && d <= 4) A.push({p:3, t:`Kiša za ~${d} ${d === 1 ? 'krug' : 'kruga'} — spremi INTER`, s:`simulirano · BOX sad: ${ours[0]} izlazi P${g ? g.pos : '?'}`});
+    else if (d <= 0 && d > -3) A.push({p:3, t:`Kiša na stazi — INTER za oba`, s:`simulirano · pit loss ${S.curLoss.toFixed(1)} s`});
+  }
+  const seen = new Set();
+  return A.sort((a, b) => b.p - a.p).filter(a => !seen.has(a.t) && seen.add(a.t)).slice(0, 3);
+}
+
+/* ---------- crtanje ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const fmtLap = s => `${Math.floor(s / 60)}:${(s % 60).toFixed(3).padStart(6, '0')}`;
+const svg = document.getElementById('svg');
+function pt(cx, cy, r, f) { const a = -Math.PI / 2 + f * 2 * Math.PI; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
+function arc(cx, cy, r, f0, f1) {
+  let d = f1 - f0; if (d < 0) d += 1; if (d >= 1) d = 0.9999;
+  const [x0, y0] = pt(cx, cy, r, f0), [x1, y1] = pt(cx, cy, r, f0 + d);
+  return `M${x0.toFixed(1)},${y0.toFixed(1)} A${r},${r} 0 ${d > 0.5 ? 1 : 0} 1 ${x1.toFixed(1)},${y1.toFixed(1)}`;
+}
+const fr = p => ((p % 1) + 1) % 1;
+
+function draw(S) {
+  const W = svg.clientWidth, H = svg.clientHeight;
+  if (!W || !H) return;
+  const small = W < 520;
+  const cx = W / 2, cy = H / 2, Rr = Math.max(120, Math.min(W, H) / 2 - (small ? 56 : 92));
+  const sc = S.st === 'SC' || S.st === 'VSC';
+  let o = '';
+  // prsten + SC boja
+  o += `<circle cx="${cx}" cy="${cy}" r="${Rr}" fill="none" stroke="${sc ? 'var(--sc)' : '#262e33'}" stroke-width="${sc ? 5 : 4}" ${S.st === 'VSC' ? 'stroke-dasharray="10 8"' : ''}/>`;
+  o += `<circle cx="${cx}" cy="${cy}" r="${Rr - 44}" fill="none" stroke="#141a1d" stroke-width="1"/>`;
+  // pit lane (obavezno obelezen): ulaz ~0.955, izlaz ~0.045, isprekidano spolja
+  const pr = Rr + 13;
+  o += `<path d="${arc(cx, cy, pr, 0.955, 0.045)}" fill="none" stroke="#56636a" stroke-width="2" stroke-dasharray="4 4"/>`;
+  for (const [f, t] of [[0.955, 'pit ulaz'], [0.045, 'pit izlaz']]) {
+    const [a, b] = pt(cx, cy, Rr - 2, f), [c2, d2] = pt(cx, cy, pr + 3, f), [lx, ly] = pt(cx, cy, Rr - 16, f);
+    o += `<line x1="${a}" y1="${b}" x2="${c2}" y2="${d2}" stroke="#56636a" stroke-width="2"/>`;
+    if (!small) o += `<text x="${lx}" y="${ly + 4}" fill="#56636a" font-size="11" text-anchor="middle">${t}</text>`;
+  }
+  // CL + sektori
+  for (const [f, t, w] of [[0, 'CL', 3], [1/3, 'S1', 1.5], [2/3, 'S2', 1.5]]) {
+    const [a, b] = pt(cx, cy, Rr - 8, f), [c2, d2] = pt(cx, cy, Rr + 8, f), [lx, ly] = pt(cx, cy, Rr - 24, f);
+    o += `<line x1="${a}" y1="${b}" x2="${c2}" y2="${d2}" stroke="#8a959b" stroke-width="${w}"/>`;
+    if (f) o += `<text x="${lx}" y="${ly + 4}" fill="#56636a" font-size="12" text-anchor="middle">${t}</text>`;
+  }
+  { const [lx, ly] = pt(cx, cy, Rr - 26, 0); o += `<text x="${lx}" y="${ly + 4}" fill="#8a959b" font-size="12" font-weight="700" text-anchor="middle">CL</text>`; }
+
+  // ghost lukovi za nase vozace
+  let capPrev = null;
+  const gList = focus && !ours.includes(focus) ? [...ours, focus] : ours;
+  gList.forEach((code, i) => {
+    const c = S.run.find(x => x.code === code);
+    if (!c || c.inPit || c.finished || (i < 2 && !ghostOn[code])) return;
+    const g = ghost(S, c), rr = Rr - 14 - i * 15, col = i === 2 ? byCode[code].color : i ? '#8ff3e3' : 'var(--merc)';
+    o += `<path d="${arc(cx, cy, rr, fr(g.gp), fr(c.p))}" fill="none" stroke="${col}" stroke-width="6" stroke-linecap="round" opacity=".75"/>`;
+    const [gx, gy] = pt(cx, cy, rr, fr(g.gp));
+    o += `<circle cx="${gx}" cy="${gy}" r="9" fill="#fff"/><text x="${gx}" y="${gy + 4}" fill="#000" font-size="12" font-weight="900" text-anchor="middle">${g.pos}</text>`;
+    if (!small) {
+      let [tx, ty] = pt(cx, cy, Rr - 92, fr(g.gp));
+      if (capPrev && Math.abs(capPrev[1] - ty) < 17 && Math.abs(capPrev[0] - tx) < 120) ty = capPrev[1] + (ty >= capPrev[1] ? 17 : -17);
+      capPrev = [tx, ty];
+      o += `<text x="${tx}" y="${ty + 4}" fill="${col}" font-size="11.5" text-anchor="middle">${code} pit → ${g.behind ? 'iza ' + esc(g.behind) : 'P1'}</text>`;
+    }
+  });
+
+  // auti + etikete bez preklapanja (do 3 nivoa)
+  const cars = S.run.map(c => ({c, f: fr(c.p), our: ours.includes(c.code)})).sort((a, b) => (b.our - a.our) || a.f - b.f);
+  const levels = small ? [Rr + 22, Rr + 42] : [Rr + 26, Rr + 52, Rr + 78];
+  const boxes = [], lab = [];
+  const hit = (x, y, w, h) => boxes.some(q => Math.abs(q.x - x) * 2 < q.w + w + 6 && Math.abs(q.y - y) * 2 < q.h + h + 4);
+  for (const k of cars) {
+    const w = k.our ? 46 : 30, h = k.our ? 20 : 15;
+    let L = -1;
+    for (let j = 0; j < levels.length && L < 0; j++) {
+      const [x, y] = pt(cx, cy, levels[j], k.f);
+      if (!hit(x, y, w, h)) { L = j; boxes.push({x, y, w, h}); }
+    }
+    if (L >= 0) lab.push([k, L]);
+  }
+  for (const [k, L] of lab) {
+    const [x0, y0] = pt(cx, cy, Rr + 6, k.f), [x1, y1] = pt(cx, cy, levels[L] - 9, k.f), [lx, ly] = pt(cx, cy, levels[L], k.f);
+    const col = byCode[k.c.code].color;
+    o += `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="${col}" stroke-width="1" opacity=".5"/>`;
+    o += `<rect data-code="${esc(k.c.code)}" x="${lx - 24}" y="${ly - 12}" width="48" height="24" rx="5" fill="transparent" ${focus === k.c.code ? `stroke="${col}" stroke-width="1.5"` : ''} style="cursor:pointer"/>`;
+    if (k.our) {
+      const on = ghostOn[k.c.code];
+      o += `<rect x="${lx - 22}" y="${ly - 10}" width="44" height="20" rx="4" pointer-events="none" fill="${on ? col : '#06080a'}" stroke="${col}" stroke-width="1.5"/><text x="${lx}" y="${ly + 5}" fill="${on ? '#001512' : col}" font-size="14" font-weight="900" text-anchor="middle">${esc(k.c.code)}</text>`;
+    } else {
+      o += `<text x="${lx}" y="${ly + 4}" fill="${col}" font-size="12.5" font-weight="600" text-anchor="middle">${esc(k.c.code)}</text>`;
+    }
+  }
+  for (const k of cars.slice().reverse()) {
+    const [x, y] = pt(cx, cy, Rr, k.f);
+    o += `<circle cx="${x}" cy="${y}" r="${k.our ? 8 : 6}" fill="${byCode[k.c.code].color}" stroke="${k.our ? '#fff' : '#06080a'}" stroke-width="${k.our ? 2 : 1.5}" opacity="${k.c.inPit ? .35 : 1}"/>`;
+    o += `<circle data-code="${esc(k.c.code)}" cx="${x}" cy="${y}" r="13" fill="transparent" style="cursor:pointer"/>`;
+  }
+
+  // centar
+  const ty = cy - Rr * 0.48;
+  const ourTxt = ours.map(code => { const c = S.run.find(x => x.code === code); return `${code} ${c ? 'P' + c.pos : 'DNF'}`; }).join('   ');
+  const stTxt = {GREEN:'TRACK CLEAR', SC:'SAFETY CAR', VSC:'VIRTUAL SC', YELLOW:'ŽUTA ZASTAVA', RED:'CRVENA ZASTAVA'}[S.st] || S.st;
+  const stCol = S.st === 'GREEN' ? '#3ccf5a' : S.st === 'RED' ? 'var(--red)' : 'var(--sc)';
+  const fs = small ? .68 : 1;
+  o += `<text x="${cx}" y="${ty}" fill="var(--merc)" font-size="${17 * fs}" font-weight="700" text-anchor="middle">${esc(ourTxt)}</text>`;
+  o += `<text x="${cx}" y="${cy - 16 * fs}" fill="var(--ink)" font-size="${54 * fs}" font-weight="900" text-anchor="middle">${S.lap}<tspan fill="#56636a" font-size="${30 * fs}">/${R.meta.totalLaps}</tspan></text>`;
+  o += `<rect x="${cx - 52}" y="${cy + 2}" width="104" height="20" rx="4" fill="${stCol}"/><text x="${cx}" y="${cy + 16.5}" fill="#06080a" font-size="12" font-weight="700" text-anchor="middle">${stTxt}</text>`;
+  const lines = [
+    `Reference lap ${fmtLap(S.ref)}`,
+    `Pit loss ${S.loss.toFixed(1)} s (${(+R.meta.pitLane).toFixed(1)} + ${(+R.meta.pitStop).toFixed(1)}) · SC ${S.lossSC.toFixed(1)} s`,
+    ...ours.map(code => {
+      const c = S.run.find(x => x.code === code);
+      if (!c) return `${code} —`;
+      const a = S.run[c.pos - 2], b = S.run[c.pos];
+      return `${code}  ▲ ${a ? (c.gap - a.gap).toFixed(1) + ' ' + a.code : '—'}   ▼ ${b ? (b.gap - c.gap).toFixed(1) + ' ' + b.code : '—'}`;
+    }),
+  ];
+  const fc = focus && !ours.includes(focus) && S.run.find(x => x.code === focus);
+  if (fc && !fc.inPit) { const g = ghost(S, fc); lines.push(`${focus} P${fc.pos} → pit: P${g.pos}${g.behind ? ' iza ' + g.behind : ''}`); }
+  lines.forEach((l, i) => {
+    o += `<text x="${cx}" y="${cy + (44 + i * 19) * fs}" fill="${i > 1 ? 'var(--ink)' : '#9aa4aa'}" font-size="${13.5 * fs}" ${i > 1 ? 'font-weight="600"' : ''} text-anchor="middle">${esc(l)}</text>`;
+  });
+  svg.innerHTML = o;
+}
+
+function renderStand(S) {
+  const rows = [...S.run, ...S.out].map(c => {
+    const d = byCode[c.code], our = ours.includes(c.code);
+    if (c.dnf) return `<tr class="out"><td>—</td><td class="d"><span class="bar" style="background:${d.color}"></span>${esc(c.code)}</td><td></td><td></td><td>DNF</td></tr>`;
+    const gap = c.pos === 1 ? 'Leader' : c.gap >= S.ref ? `+${Math.floor(c.gap / S.ref)} L` : `+${c.gap.toFixed(1)}`;
+    return `<tr class="${our ? 'ours' : ''}${focus === c.code ? ' foc' : ''}"><td>${c.pos}</td><td class="d"><span class="bar" style="background:${d.color}"></span>${esc(c.code)}${c.inPit ? ' <span class="pitf">PIT</span>' : ''}</td><td>${c.stops}</td><td><span class="ty" style="border-color:${TYC[c.comp] || '#888'}"></span>${c.age ?? ''}</td><td>${gap}</td></tr>`;
+  });
+  document.getElementById('stBody').innerHTML = rows.join('');
+}
+function renderPlans() {
+  document.getElementById('plans').innerHTML = PLANS.map(p => `<button class="plan" data-id="${p.id}" aria-pressed="${p.id === sel}"><b>${p.name}</b><span>${esc(p.desc)}</span></button>`).join('');
+}
+let lastAl = '';
+function renderAlerts(S) {
+  const A = alerts(S);
+  const h = A.length ? A.map(a => `<div class="al p${a.p}">${esc(a.t)}<small>${esc(a.s)}</small></div>`).join('') : '<div class="none">Nema hitnih informacija.</div>';
+  if (h !== lastAl) { document.getElementById('alerts').innerHTML = h; lastAl = h; }
+}
+
+let lastStand = 0;
+function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (playing) { T = Math.min(tEnd, T + dt * speed); if (T >= tEnd) setPlay(false); }
+  const S = snapshot(T);
+  draw(S);
+  if (now - lastStand > 200) { renderStand(S); renderAlerts(S); lastStand = now; document.getElementById('scrub').value = Math.round(T / tEnd * 1000); }
+  requestAnimationFrame(frame);
+}
+
+/* ---------- kontrole ---------- */
+function setPlay(v) { playing = v; const b = document.getElementById('play'); b.textContent = v ? '❚❚' : '▶'; }
+document.getElementById('play').addEventListener('click', () => { if (T >= tEnd) T = 0; setPlay(!playing); });
+document.getElementById('spd').innerHTML = SPEEDS.map(s => `<button data-s="${s}" aria-pressed="${s === speed}">${s}×</button>`).join(' ');
+document.getElementById('spd').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  speed = +b.dataset.s;
+  document.querySelectorAll('#spd button').forEach(x => x.setAttribute('aria-pressed', x === b));
+});
+svg.addEventListener('pointerdown', e => {
+  const t = e.target.closest('[data-code]');
+  if (t && ours.includes(t.dataset.code)) { ghostOn[t.dataset.code] = !ghostOn[t.dataset.code]; return; }
+  focus = t ? (focus === t.dataset.code ? null : t.dataset.code) : null;
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') focus = null; });
+document.getElementById('scrub').addEventListener('input', e => { T = e.target.value / 1000 * tEnd; lastStand = 0; });
+document.getElementById('plans').addEventListener('click', e => {
+  const b = e.target.closest('.plan'); if (!b) return;
+  sel = b.dataset.id; renderPlans(); lastStand = 0;
+});
+document.getElementById('rain').addEventListener('click', e => {
+  const on = rainLap == null;
+  rainLap = on ? snapshot(T).lap + 3 : null;
+  e.currentTarget.setAttribute('aria-pressed', on); lastStand = 0;
+});
+document.addEventListener('keydown', e => { if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); setPlay(!playing); } });
+// drag & drop pravog race.json
+document.addEventListener('dragover', e => e.preventDefault());
+document.addEventListener('drop', async e => {
+  e.preventDefault();
+  const f = e.dataTransfer.files[0]; if (!f) return;
+  try { R = JSON.parse(await f.text()); init(); lastStand = 0; } catch (err) { document.getElementById('demo').textContent = 'Ne mogu da pročitam taj fajl: ' + err.message; }
+});
+
+init();
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
