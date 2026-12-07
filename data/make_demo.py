@@ -1,12 +1,12 @@
-"""Generise DEMO race.json po grubom scenariju LV 2026 (simulirano, nije pravi timing)."""
+"""Generates a DEMO race.json following the rough LV 2026 storyline (simulated, not real timing)."""
 import json, random
 random.seed(7)
 
 LAPS, BASE = 50, 95.6
 PIT_LANE, PIT_STOP = 17.3, 3.0
-SC1 = range(19, 27)          # SC krugovi 19-26
-SC2 = range(48, 51)          # kasni SC
-TEAMS = [  # tim, boja, vozaci (kod, ime, tempo offset)
+SC1 = range(19, 27)          # SC laps 19-26
+SC2 = range(48, 51)          # late SC
+TEAMS = [  # team, colour, drivers (code, name, pace offset)
  ("Red Bull", "#3671C6", [("VER","Max Verstappen",0.00),("HAD","Isack Hadjar",0.55)]),
  ("Mercedes", "#00D7B6", [("RUS","George Russell",0.02),("ANT","Kimi Antonelli",0.06)]),
  ("McLaren", "#FF8000", [("NOR","Lando Norris",0.18),("PIA","Oscar Piastri",0.22)]),
@@ -21,11 +21,11 @@ TEAMS = [  # tim, boja, vozaci (kod, ime, tempo offset)
 ]
 DEG = {"S": 0.11, "M": 0.065, "H": 0.035}
 OFF = {"S": -0.35, "M": 0.0, "H": 0.35}
-# strategije: [(kompaund, krug pita na kraju kog se menja)] ; pit lap None = do kraja
+# strategies: [(compound, lap at whose end the driver pits)] ; None = runs to the end
 STRAT = {
  "VER":[("M",20),("H",None)], "RUS":[("M",20),("H",None)], "ANT":[("M",19),("H",None)],
  "NOR":[("H",20),("M",None)], "PIA":[("H",20),("M",None)], "LEC":[("M",21),("H",None)],
- "HAM":[("M",31),("H",None)],  # ostao napolju pod SC (kazna)
+ "HAM":[("M",31),("H",None)],  # stayed out under SC (penalty)
  "HAD":[("M",20),("H",None)], "GAS":[("H",20),("M",None)], "COL":[("H",20),("M",None)],
  "LIN":[("M",20),("H",None)], "LAW":[("H",28),("M",None)],
 }
@@ -39,7 +39,7 @@ for team, color, ds in TEAMS:
         drivers.append({"code": code, "name": name, "team": team, "color": color})
         info[code] = off
 order = [c for c in GRID if c not in DNS]
-cum = {c: 0.4 * i for i, c in enumerate(order)}   # startni razmak
+cum = {c: 0.4 * i for i, c in enumerate(order)}   # grid spacing
 stint = {c: 0 for c in order}; age = {c: 1 for c in order}; stops = {c: 0 for c in order}
 laps = {d["code"]: [] for d in drivers}
 alive = set(order)
@@ -84,6 +84,15 @@ race = {"meta": {"name": "Las Vegas GP 2026", "totalLaps": LAPS, "pitLane": PIT_
         "drivers": [d for d in drivers if d["code"] not in DNS] + [d for d in drivers if d["code"] in DNS],
         "laps": {c: v for c, v in laps.items() if v}, "trackStatus": ts, "weather": [], "dnf": dnf,
         "dns": sorted(DNS)}
-json.dump(race, open("/home/claude/cod/race_demo.json", "w"))
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))
+json.dump(race, open(os.path.join(HERE, "race_demo.json"), "w"))
+
+# build: inject demo data into web/template.html -> web/circle-of-doom.html
+tpl = os.path.join(HERE, "..", "web", "template.html")
+if os.path.exists(tpl):
+    html = open(tpl, encoding="utf-8").read().replace("__RACE__", json.dumps(race).replace("</", "<\\/"))
+    open(os.path.join(HERE, "..", "web", "circle-of-doom.html"), "w", encoding="utf-8").write(html)
+    print("Built web/circle-of-doom.html")
 fin = sorted(order, key=lambda c: (c in DNF, cum[c]))
 print([ (c, round(cum[c]-cum[fin[0]],1)) for c in fin[:8]])

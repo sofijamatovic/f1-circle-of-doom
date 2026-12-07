@@ -1,11 +1,11 @@
 """
-Circle of Doom — FastF1 izvoz trke u race.json
+Circle of Doom — export a race from FastF1 to race.json
 
-Pokretanje (na svom racunaru):
+Usage (on your own machine):
     pip install fastf1
     python export_race.py 2026 "Las Vegas" race.json
 
-Dobijeni race.json prevuci (drag & drop) na circle of doom stranicu.
+Then drag & drop the resulting race.json onto the circle of doom page.
 """
 import json
 import math
@@ -17,12 +17,12 @@ YEAR = int(sys.argv[1]) if len(sys.argv) > 1 else 2026
 GP = sys.argv[2] if len(sys.argv) > 2 else "Las Vegas"
 OUT = sys.argv[3] if len(sys.argv) > 3 else "race.json"
 
-# FastF1 status kodovi -> nasi nazivi
+# FastF1 track status codes -> our names
 STATUS = {"1": "GREEN", "2": "YELLOW", "4": "SC", "5": "RED", "6": "VSC", "7": "VSC"}
 
 
 def secs(td):
-    """pandas Timedelta -> sekunde (float) ili None."""
+    """pandas Timedelta -> seconds (float) or None."""
     if td is None or (isinstance(td, float) and math.isnan(td)):
         return None
     try:
@@ -37,7 +37,7 @@ session = fastf1.get_session(YEAR, GP, "R")
 session.load(laps=True, telemetry=False, weather=True, messages=True)
 
 laps = session.laps
-t0 = laps["LapStartTime"].min()  # start trke = nula vremena
+t0 = laps["LapStartTime"].min()  # race start = time zero
 
 drivers = []
 for _, r in session.results.iterrows():
@@ -87,7 +87,7 @@ race = {
     "meta": {
         "name": f"{session.event['EventName']} {YEAR}",
         "totalLaps": int(laps["LapNumber"].max()),
-        "pitLane": 17.3,   # prilagodi stazi
+        "pitLane": 17.3,   # adjust per circuit
         "pitStop": 3.0,
         "pitLossSCFactor": 0.55,
         "demo": False,
@@ -101,4 +101,4 @@ race = {
 
 with open(OUT, "w", encoding="utf-8") as f:
     json.dump(race, f, ensure_ascii=False)
-print(f"Sacuvano: {OUT}  ({len(drivers)} vozaca, {race['meta']['totalLaps']} krugova)")
+print(f"Saved: {OUT}  ({len(drivers)} drivers, {race['meta']['totalLaps']} laps)")

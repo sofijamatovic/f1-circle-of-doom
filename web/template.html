@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,11 +7,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: pit wall, mirno i hladno — samo ono sto strateg gleda u jednom pogledu
-   IDEA: timing ekran na zidu boksa; krug = jedan krug staze u vremenu
-   PICTURE: krug sa autima, pit lukom i ghost pozicijom posle stopa
-   COLOUR/TYPE: crna, Mercedes tirkizna za nase, zuta samo za SC; Titillium Web
-   LAYOUT: standings | krug | plan + savetnik */
+/* VOICE: pit wall, calm and cold — only what a strategist reads at a glance
+   IDEA: timing screen on the pit wall; circle = one lap of the track, in time
+   PICTURE: circle with cars, pit arc and ghost position after a stop
+   COLOUR/TYPE: black, Mercedes teal for our drivers, yellow only for SC; Titillium Web
+   LAYOUT: standings | circle | plan + advisor */
 :root{color-scheme:dark;--bg:#06080a;--panel:#0d1114;--line:#1d2428;--dim:#6b767d;--ink:#e8ecee;--merc:#00D7B6;--sc:#ffd23f;--red:#ff3b47;--sel:#d6dadd}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -41,7 +41,7 @@ h2{font-size:13px;font-weight:600;color:var(--dim);margin:0 0 8px;letter-spacing
 </style>
 <aside class="stand">
   <h2 id="raceName">Standings</h2>
-  <table class="st"><thead><tr><th>#</th><th>Vozač</th><th>Stop</th><th>Guma</th><th>Gap</th></tr></thead><tbody id="stBody"></tbody></table>
+  <table class="st"><thead><tr><th>#</th><th>Driver</th><th>Stop</th><th>Tyre</th><th>Gap</th></tr></thead><tbody id="stBody"></tbody></table>
 </aside>
 
 <style>
@@ -57,14 +57,14 @@ h2{font-size:13px;font-weight:600;color:var(--dim);margin:0 0 8px;letter-spacing
 .demo{color:#475157;font-size:12px;text-align:center;padding-top:4px}
 </style>
 <main class="mid">
-  <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Circle of doom: pozicije auta na krugu"></svg></div>
+  <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Circle of doom: car positions around the lap"></svg></div>
   <div class="ctl">
-    <button id="play" aria-label="Pusti ili pauziraj">❚❚</button>
+    <button id="play" aria-label="Play or pause">❚❚</button>
     <span id="spd"></span>
-    <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Vreme trke">
-    <button id="rain" aria-pressed="false" title="Simulirana prognoza kiše">Kiša (sim.)</button>
+    <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Race time">
+    <button id="rain" aria-pressed="false" title="Simulated rain forecast">Rain (sim.)</button>
   </div>
-  <div class="demo" id="demo">Demo podaci — simulirani po scenariju LV GP 2026, nije zvanični timing. Prevuci svoj race.json bilo gde na stranicu.</div>
+  <div class="demo" id="demo">Demo data — simulated after the LV GP 2026 storyline, not official timing. Drop your own race.json anywhere on the page.</div>
 </main>
 
 <style>
@@ -81,8 +81,8 @@ h2{font-size:13px;font-weight:600;color:var(--dim);margin:0 0 8px;letter-spacing
 .none{color:#475157;font-size:13px}
 </style>
 <aside class="side">
-  <section><h2>Strategija</h2><div id="plans"></div></section>
-  <section><h2>Savetnik</h2><div id="alerts"></div></section>
+  <section><h2>Strategy</h2><div id="plans"></div></section>
+  <section><h2>Advisor</h2><div id="alerts"></div></section>
 </aside>
 </div>
 
@@ -93,11 +93,11 @@ let R = JSON.parse(document.getElementById('race').textContent);
 const OUR_TEAM = 'Mercedes';
 const STINT = {S:18, M:26, H:36, I:30, W:30};
 const TYC = {S:'#ff3b47', M:'#ffd23f', H:'#f2f2f2', I:'#3ccf5a', W:'#2f8cff'};
-// Planovi: krugovi stopa po vozacu; "sc" = cekaj SC u prozoru
+// Plans: stop lap per driver; "sc" = wait for an SC inside the window
 const PLANS = [
   {id:'A', name:'Plan A', desc:'1 stop M→H · RUS L22, ANT L23', stops:{RUS:22, ANT:23}},
   {id:'B', name:'Plan B', desc:'Undercut · ANT L18, RUS L20', stops:{ANT:18, RUS:20}},
-  {id:'C', name:'Plan C', desc:'Čekaj SC · stop pod SC, prozor L14–30', sc:[14,30]},
+  {id:'C', name:'Plan C', desc:'Wait for SC · stop under SC, window L14–30', sc:[14,30]},
 ];
 let sel = 'B', focus = null, ghostOn = {}, T = 0, playing = true, speed = 8, rainLap = null, last = performance.now();
 const SPEEDS = [1, 4, 8, 16, 60];
@@ -116,7 +116,7 @@ function init() {
   renderPlans();
 }
 
-/* ---------- stanje trke u trenutku T ---------- */
+/* ---------- race state at time T ---------- */
 function carAt(code, t) {
   const L = R.laps[code] || [];
   const dnfT = R.dnf && R.dnf[code];
@@ -164,7 +164,7 @@ function ghost(S, c) {
   return {gp, pos: ahead.length + 1, behind: behindCar ? behindCar.code : null};
 }
 
-/* ---------- savetnik: pravila ---------- */
+/* ---------- advisor: rules ---------- */
 function alerts(S) {
   const A = [];
   const plan = PLANS.find(p => p.id === sel);
@@ -173,37 +173,37 @@ function alerts(S) {
     const c = S.run.find(x => x.code === code);
     if (!c) continue;
     const g = ghost(S, c);
-    const exitTxt = `izlazi P${g.pos}${g.behind ? ' iza ' + g.behind : ''}`;
+    const exitTxt = `rejoins P${g.pos}${g.behind ? ' behind ' + g.behind : ''}`;
     if (plan.stops && c.stops === 0 && plan.stops[code]) {
       const d = plan.stops[code] - c.lap;
-      if (d === 0) A.push({p:3, t:`BOX BOX ${code} — ovaj krug`, s:`${plan.name} · ${exitTxt}`});
-      else if (d > 0 && d <= 2) A.push({p:2, t:`BOX ${code} za ${d} ${d === 1 ? 'krug' : 'kruga'}`, s:`${plan.name} · sad bi ${exitTxt}`});
-      else if (d < 0 && d > -6) A.push({p:2, t:`${code} nije stao po planu (L${plan.stops[code]})`, s:`razmotri prelazak na drugi plan`});
+      if (d === 0) A.push({p:3, t:`BOX BOX ${code} — this lap`, s:`${plan.name} · ${exitTxt}`});
+      else if (d > 0 && d <= 2) A.push({p:2, t:`BOX ${code} in ${d} ${d === 1 ? 'lap' : 'laps'}`, s:`${plan.name} · now ${exitTxt}`});
+      else if (d < 0 && d > -6) A.push({p:2, t:`${code} missed planned stop (L${plan.stops[code]})`, s:`consider switching plan`});
     }
     if (sc && c.stops === 0 && S.lap < R.meta.totalLaps - 4 && !c.inPit) {
       const inWin = plan.sc && S.lap >= plan.sc[0] && S.lap <= plan.sc[1];
-      A.push({p:3, t:`${S.st}: jeftin stop — BOX ${code}`, s:`pit loss ${S.lossSC.toFixed(1)} s · ${exitTxt}${inWin ? ' · ' + plan.name : ''}`});
+      A.push({p:3, t:`${S.st}: cheap stop — BOX ${code}`, s:`pit loss ${S.lossSC.toFixed(1)} s · ${exitTxt}${inWin ? ' · ' + plan.name : ''}`});
     }
     if (plan.sc && c.stops === 0 && !sc && S.lap === plan.sc[1] - 1)
-      A.push({p:2, t:`Prozor za SC se zatvara (L${plan.sc[1]})`, s:`${code}: pređi na Plan A ako SC ne izađe`});
+      A.push({p:2, t:`SC window closing (L${plan.sc[1]})`, s:`${code}: switch to Plan A if no SC`});
     const ahead = S.run[c.pos - 2], behind = S.run[c.pos];
     if (behind && behind.gap - c.gap < 1.6 && behind.stops === c.stops && behind.age > 12 && !sc && !ours.includes(behind.code))
-      A.push({p:1, t:`Undercut pretnja: ${behind.code} ${(behind.gap - c.gap).toFixed(1)} s iza ${code}`, s:`${behind.code} ${behind.age} krugova na ${behind.comp}`});
+      A.push({p:1, t:`Undercut threat: ${behind.code} ${(behind.gap - c.gap).toFixed(1)} s behind ${code}`, s:`${behind.code} ${behind.age} laps on ${behind.comp}`});
     if (ahead && !ours.includes(ahead.code) && c.gap - ahead.gap < 5 && ahead.age >= (STINT[ahead.comp] || 30) && !sc)
-      A.push({p:1, t:`${ahead.code} ${ahead.age} krugova na ${ahead.comp} — očekuj stop`, s:`${code}: razmotri stay out za čist vazduh`});
+      A.push({p:1, t:`${ahead.code} ${ahead.age} laps on ${ahead.comp} — expect a stop`, s:`${code}: consider staying out for clean air`});
   }
   if (rainLap != null) {
     const d = rainLap - S.lap;
     const c = S.run.find(x => x.code === ours[0]);
     const g = c ? ghost(S, c) : null;
-    if (d > 0 && d <= 4) A.push({p:3, t:`Kiša za ~${d} ${d === 1 ? 'krug' : 'kruga'} — spremi INTER`, s:`simulirano · BOX sad: ${ours[0]} izlazi P${g ? g.pos : '?'}`});
-    else if (d <= 0 && d > -3) A.push({p:3, t:`Kiša na stazi — INTER za oba`, s:`simulirano · pit loss ${S.curLoss.toFixed(1)} s`});
+    if (d > 0 && d <= 4) A.push({p:3, t:`Rain in ~${d} ${d === 1 ? 'lap' : 'laps'} — prepare INTERS`, s:`simulated · BOX now: ${ours[0]} rejoins P${g ? g.pos : '?'}`});
+    else if (d <= 0 && d > -3) A.push({p:3, t:`Rain on track — INTERS for both`, s:`simulated · pit loss ${S.curLoss.toFixed(1)} s`});
   }
   const seen = new Set();
   return A.sort((a, b) => b.p - a.p).filter(a => !seen.has(a.t) && seen.add(a.t)).slice(0, 3);
 }
 
-/* ---------- crtanje ---------- */
+/* ---------- drawing ---------- */
 const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const fmtLap = s => `${Math.floor(s / 60)}:${(s % 60).toFixed(3).padStart(6, '0')}`;
 const svg = document.getElementById('svg');
@@ -222,13 +222,13 @@ function draw(S) {
   const cx = W / 2, cy = H / 2, Rr = Math.max(120, Math.min(W, H) / 2 - (small ? 56 : 92));
   const sc = S.st === 'SC' || S.st === 'VSC';
   let o = '';
-  // prsten + SC boja
+  // ring + SC colour
   o += `<circle cx="${cx}" cy="${cy}" r="${Rr}" fill="none" stroke="${sc ? 'var(--sc)' : '#262e33'}" stroke-width="${sc ? 5 : 4}" ${S.st === 'VSC' ? 'stroke-dasharray="10 8"' : ''}/>`;
   o += `<circle cx="${cx}" cy="${cy}" r="${Rr - 44}" fill="none" stroke="#141a1d" stroke-width="1"/>`;
-  // pit lane (obavezno obelezen): ulaz ~0.955, izlaz ~0.045, isprekidano spolja
+  // pit lane (always marked): entry ~0.955, exit ~0.045, dashed outside the ring
   const pr = Rr + 13;
   o += `<path d="${arc(cx, cy, pr, 0.955, 0.045)}" fill="none" stroke="#56636a" stroke-width="2" stroke-dasharray="4 4"/>`;
-  for (const [f, t] of [[0.955, 'pit ulaz'], [0.045, 'pit izlaz']]) {
+  for (const [f, t] of [[0.955, 'pit in'], [0.045, 'pit out']]) {
     const [a, b] = pt(cx, cy, Rr - 2, f), [c2, d2] = pt(cx, cy, pr + 3, f), [lx, ly] = pt(cx, cy, Rr - 16, f);
     o += `<line x1="${a}" y1="${b}" x2="${c2}" y2="${d2}" stroke="#56636a" stroke-width="2"/>`;
     if (!small) o += `<text x="${lx}" y="${ly + 4}" fill="#56636a" font-size="11" text-anchor="middle">${t}</text>`;
@@ -241,7 +241,7 @@ function draw(S) {
   }
   { const [lx, ly] = pt(cx, cy, Rr - 26, 0); o += `<text x="${lx}" y="${ly + 4}" fill="#8a959b" font-size="12" font-weight="700" text-anchor="middle">CL</text>`; }
 
-  // ghost lukovi za nase vozace
+  // ghost arcs: our drivers (toggleable) + focused driver
   let capPrev = null;
   const gList = focus && !ours.includes(focus) ? [...ours, focus] : ours;
   gList.forEach((code, i) => {
@@ -255,11 +255,11 @@ function draw(S) {
       let [tx, ty] = pt(cx, cy, Rr - 92, fr(g.gp));
       if (capPrev && Math.abs(capPrev[1] - ty) < 17 && Math.abs(capPrev[0] - tx) < 120) ty = capPrev[1] + (ty >= capPrev[1] ? 17 : -17);
       capPrev = [tx, ty];
-      o += `<text x="${tx}" y="${ty + 4}" fill="${col}" font-size="11.5" text-anchor="middle">${code} pit → ${g.behind ? 'iza ' + esc(g.behind) : 'P1'}</text>`;
+      o += `<text x="${tx}" y="${ty + 4}" fill="${col}" font-size="11.5" text-anchor="middle">${code} pit → ${g.behind ? 'behind ' + esc(g.behind) : 'P1'}</text>`;
     }
   });
 
-  // auti + etikete bez preklapanja (do 3 nivoa)
+  // cars + labels without overlap (up to 3 rings)
   const cars = S.run.map(c => ({c, f: fr(c.p), our: ours.includes(c.code)})).sort((a, b) => (b.our - a.our) || a.f - b.f);
   const levels = small ? [Rr + 22, Rr + 42] : [Rr + 26, Rr + 52, Rr + 78];
   const boxes = [], lab = [];
@@ -291,10 +291,10 @@ function draw(S) {
     o += `<circle data-code="${esc(k.c.code)}" cx="${x}" cy="${y}" r="13" fill="transparent" style="cursor:pointer"/>`;
   }
 
-  // centar
+  // centre
   const ty = cy - Rr * 0.48;
   const ourTxt = ours.map(code => { const c = S.run.find(x => x.code === code); return `${code} ${c ? 'P' + c.pos : 'DNF'}`; }).join('   ');
-  const stTxt = {GREEN:'TRACK CLEAR', SC:'SAFETY CAR', VSC:'VIRTUAL SC', YELLOW:'ŽUTA ZASTAVA', RED:'CRVENA ZASTAVA'}[S.st] || S.st;
+  const stTxt = {GREEN:'TRACK CLEAR', SC:'SAFETY CAR', VSC:'VIRTUAL SC', YELLOW:'YELLOW FLAG', RED:'RED FLAG'}[S.st] || S.st;
   const stCol = S.st === 'GREEN' ? '#3ccf5a' : S.st === 'RED' ? 'var(--red)' : 'var(--sc)';
   const fs = small ? .68 : 1;
   o += `<text x="${cx}" y="${ty}" fill="var(--merc)" font-size="${17 * fs}" font-weight="700" text-anchor="middle">${esc(ourTxt)}</text>`;
@@ -311,7 +311,7 @@ function draw(S) {
     }),
   ];
   const fc = focus && !ours.includes(focus) && S.run.find(x => x.code === focus);
-  if (fc && !fc.inPit) { const g = ghost(S, fc); lines.push(`${focus} P${fc.pos} → pit: P${g.pos}${g.behind ? ' iza ' + g.behind : ''}`); }
+  if (fc && !fc.inPit) { const g = ghost(S, fc); lines.push(`${focus} P${fc.pos} → pit: P${g.pos}${g.behind ? ' behind ' + g.behind : ''}`); }
   lines.forEach((l, i) => {
     o += `<text x="${cx}" y="${cy + (44 + i * 19) * fs}" fill="${i > 1 ? 'var(--ink)' : '#9aa4aa'}" font-size="${13.5 * fs}" ${i > 1 ? 'font-weight="600"' : ''} text-anchor="middle">${esc(l)}</text>`;
   });
@@ -333,7 +333,7 @@ function renderPlans() {
 let lastAl = '';
 function renderAlerts(S) {
   const A = alerts(S);
-  const h = A.length ? A.map(a => `<div class="al p${a.p}">${esc(a.t)}<small>${esc(a.s)}</small></div>`).join('') : '<div class="none">Nema hitnih informacija.</div>';
+  const h = A.length ? A.map(a => `<div class="al p${a.p}">${esc(a.t)}<small>${esc(a.s)}</small></div>`).join('') : '<div class="none">No urgent information.</div>';
   if (h !== lastAl) { document.getElementById('alerts').innerHTML = h; lastAl = h; }
 }
 
@@ -347,7 +347,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
-/* ---------- kontrole ---------- */
+/* ---------- controls ---------- */
 function setPlay(v) { playing = v; const b = document.getElementById('play'); b.textContent = v ? '❚❚' : '▶'; }
 document.getElementById('play').addEventListener('click', () => { if (T >= tEnd) T = 0; setPlay(!playing); });
 document.getElementById('spd').innerHTML = SPEEDS.map(s => `<button data-s="${s}" aria-pressed="${s === speed}">${s}×</button>`).join(' ');
@@ -373,12 +373,12 @@ document.getElementById('rain').addEventListener('click', e => {
   e.currentTarget.setAttribute('aria-pressed', on); lastStand = 0;
 });
 document.addEventListener('keydown', e => { if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); setPlay(!playing); } });
-// drag & drop pravog race.json
+// drag & drop a real race.json
 document.addEventListener('dragover', e => e.preventDefault());
 document.addEventListener('drop', async e => {
   e.preventDefault();
   const f = e.dataTransfer.files[0]; if (!f) return;
-  try { R = JSON.parse(await f.text()); init(); lastStand = 0; } catch (err) { document.getElementById('demo').textContent = 'Ne mogu da pročitam taj fajl: ' + err.message; }
+  try { R = JSON.parse(await f.text()); init(); lastStand = 0; } catch (err) { document.getElementById('demo').textContent = 'Could not read that file: ' + err.message; }
 });
 
 init();

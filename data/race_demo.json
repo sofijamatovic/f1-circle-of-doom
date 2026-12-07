@@ -778,7 +778,7 @@
       {
         "lap": 21,
         "start": 2013.353,
-        "time": 128.597,
+        "time": 127.697,
         "compound": "H",
         "tyreAge": 1,
         "pitIn": false,
@@ -786,7 +786,7 @@
       },
       {
         "lap": 22,
-        "start": 2141.95,
+        "start": 2141.05,
         "time": 122.161,
         "compound": "H",
         "tyreAge": 2,
@@ -795,7 +795,7 @@
       },
       {
         "lap": 23,
-        "start": 2264.111,
+        "start": 2263.211,
         "time": 128.189,
         "compound": "H",
         "tyreAge": 3,
@@ -804,7 +804,7 @@
       },
       {
         "lap": 24,
-        "start": 2392.3,
+        "start": 2391.4,
         "time": 126.624,
         "compound": "H",
         "tyreAge": 4,
@@ -813,7 +813,7 @@
       },
       {
         "lap": 25,
-        "start": 2518.924,
+        "start": 2518.024,
         "time": 127.925,
         "compound": "H",
         "tyreAge": 5,
@@ -822,7 +822,7 @@
       },
       {
         "lap": 26,
-        "start": 2646.849,
+        "start": 2645.949,
         "time": 127.876,
         "compound": "H",
         "tyreAge": 6,
@@ -831,8 +831,8 @@
       },
       {
         "lap": 27,
-        "start": 2774.725,
-        "time": 96.81,
+        "start": 2773.825,
+        "time": 96.543,
         "compound": "H",
         "tyreAge": 7,
         "pitIn": false,
@@ -840,8 +840,8 @@
       },
       {
         "lap": 28,
-        "start": 2871.535,
-        "time": 96.768,
+        "start": 2870.368,
+        "time": 96.983,
         "compound": "H",
         "tyreAge": 8,
         "pitIn": false,
@@ -849,8 +849,8 @@
       },
       {
         "lap": 29,
-        "start": 2968.302,
-        "time": 96.8,
+        "start": 2967.351,
+        "time": 96.7,
         "compound": "H",
         "tyreAge": 9,
         "pitIn": false,
@@ -858,7 +858,7 @@
       },
       {
         "lap": 30,
-        "start": 3065.102,
+        "start": 3064.051,
         "time": 96.762,
         "compound": "H",
         "tyreAge": 10,
@@ -867,7 +867,7 @@
       },
       {
         "lap": 31,
-        "start": 3161.864,
+        "start": 3160.813,
         "time": 96.884,
         "compound": "H",
         "tyreAge": 11,
@@ -876,7 +876,7 @@
       },
       {
         "lap": 32,
-        "start": 3258.748,
+        "start": 3257.698,
         "time": 97.386,
         "compound": "H",
         "tyreAge": 12,
@@ -885,8 +885,8 @@
       },
       {
         "lap": 33,
-        "start": 3356.134,
-        "time": 97.328,
+        "start": 3355.083,
+        "time": 96.902,
         "compound": "H",
         "tyreAge": 13,
         "pitIn": false,
@@ -894,8 +894,8 @@
       },
       {
         "lap": 34,
-        "start": 3453.462,
-        "time": 96.939,
+        "start": 3451.985,
+        "time": 96.663,
         "compound": "H",
         "tyreAge": 14,
         "pitIn": false,
@@ -903,8 +903,8 @@
       },
       {
         "lap": 35,
-        "start": 3550.402,
-        "time": 96.856,
+        "start": 3548.648,
+        "time": 97.029,
         "compound": "H",
         "tyreAge": 15,
         "pitIn": false,
@@ -912,8 +912,8 @@
       },
       {
         "lap": 36,
-        "start": 3647.258,
-        "time": 97.476,
+        "start": 3645.677,
+        "time": 97.135,
         "compound": "H",
         "tyreAge": 16,
         "pitIn": false,
@@ -921,8 +921,8 @@
       },
       {
         "lap": 37,
-        "start": 3744.734,
-        "time": 96.234,
+        "start": 3742.813,
+        "time": 96.785,
         "compound": "H",
         "tyreAge": 17,
         "pitIn": false,
@@ -930,8 +930,8 @@
       },
       {
         "lap": 38,
-        "start": 3840.967,
-        "time": 97.092,
+        "start": 3839.598,
+        "time": 97.296,
         "compound": "H",
         "tyreAge": 18,
         "pitIn": false,
@@ -939,7 +939,7 @@
       },
       {
         "lap": 39,
-        "start": 3938.059,
+        "start": 3936.894,
         "time": 97.185,
         "compound": "H",
         "tyreAge": 19,
@@ -948,8 +948,8 @@
       },
       {
         "lap": 40,
-        "start": 4035.244,
-        "time": 97.482,
+        "start": 4034.079,
+        "time": 97.229,
         "compound": "H",
         "tyreAge": 20,
         "pitIn": false,
@@ -957,8 +957,8 @@
       },
       {
         "lap": 41,
-        "start": 4132.726,
-        "time": 97.371,
+        "start": 4131.308,
+        "time": 97.136,
         "compound": "H",
         "tyreAge": 21,
         "pitIn": false,
@@ -966,8 +966,8 @@
       },
       {
         "lap": 42,
-        "start": 4230.097,
-        "time": 97.013,
+        "start": 4228.443,
+        "time": 96.998,
         "compound": "H",
         "tyreAge": 22,
         "pitIn": false,
@@ -975,8 +975,8 @@
       },
       {
         "lap": 43,
-        "start": 4327.111,
-        "time": 97.124,
+        "start": 4325.441,
+        "time": 97.78,
         "compound": "H",
         "tyreAge": 23,
         "pitIn": false,
@@ -984,8 +984,8 @@
       },
       {
         "lap": 44,
-        "start": 4424.234,
-        "time": 97.137,
+        "start": 4423.221,
+        "time": 97.522,
         "compound": "H",
         "tyreAge": 24,
         "pitIn": false,
@@ -993,8 +993,8 @@
       },
       {
         "lap": 45,
-        "start": 4521.371,
-        "time": 97.311,
+        "start": 4520.743,
+        "time": 97.231,
         "compound": "H",
         "tyreAge": 25,
         "pitIn": false,
@@ -1002,8 +1002,8 @@
       },
       {
         "lap": 46,
-        "start": 4618.682,
-        "time": 97.613,
+        "start": 4617.974,
+        "time": 97.248,
         "compound": "H",
         "tyreAge": 26,
         "pitIn": false,
@@ -1011,8 +1011,8 @@
       },
       {
         "lap": 47,
-        "start": 4716.294,
-        "time": 97.741,
+        "start": 4715.222,
+        "time": 97.021,
         "compound": "H",
         "tyreAge": 27,
         "pitIn": false,
@@ -1020,8 +1020,8 @@
       },
       {
         "lap": 48,
-        "start": 4814.035,
-        "time": 127.867,
+        "start": 4812.243,
+        "time": 128.266,
         "compound": "H",
         "tyreAge": 28,
         "pitIn": false,
@@ -1029,8 +1029,8 @@
       },
       {
         "lap": 49,
-        "start": 4941.902,
-        "time": 115.264,
+        "start": 4940.509,
+        "time": 115.757,
         "compound": "H",
         "tyreAge": 29,
         "pitIn": false,
@@ -1038,7 +1038,7 @@
       },
       {
         "lap": 50,
-        "start": 5057.166,
+        "start": 5056.266,
         "time": 128.191,
         "compound": "H",
         "tyreAge": 30,
@@ -2586,7 +2586,7 @@
       {
         "lap": 21,
         "start": 2013.353,
-        "time": 127.697,
+        "time": 128.597,
         "compound": "M",
         "tyreAge": 1,
         "pitIn": false,
@@ -2594,7 +2594,7 @@
       },
       {
         "lap": 22,
-        "start": 2141.05,
+        "start": 2141.95,
         "time": 122.161,
         "compound": "M",
         "tyreAge": 2,
@@ -2603,7 +2603,7 @@
       },
       {
         "lap": 23,
-        "start": 2263.211,
+        "start": 2264.111,
         "time": 128.189,
         "compound": "M",
         "tyreAge": 3,
@@ -2612,7 +2612,7 @@
       },
       {
         "lap": 24,
-        "start": 2391.4,
+        "start": 2392.3,
         "time": 126.624,
         "compound": "M",
         "tyreAge": 4,
@@ -2621,7 +2621,7 @@
       },
       {
         "lap": 25,
-        "start": 2518.024,
+        "start": 2518.924,
         "time": 127.925,
         "compound": "M",
         "tyreAge": 5,
@@ -2630,7 +2630,7 @@
       },
       {
         "lap": 26,
-        "start": 2645.949,
+        "start": 2646.849,
         "time": 127.876,
         "compound": "M",
         "tyreAge": 6,
@@ -2639,8 +2639,8 @@
       },
       {
         "lap": 27,
-        "start": 2773.825,
-        "time": 96.073,
+        "start": 2774.725,
+        "time": 96.34,
         "compound": "M",
         "tyreAge": 7,
         "pitIn": false,
@@ -2648,8 +2648,8 @@
       },
       {
         "lap": 28,
-        "start": 2869.898,
-        "time": 96.543,
+        "start": 2871.065,
+        "time": 96.328,
         "compound": "M",
         "tyreAge": 8,
         "pitIn": false,
@@ -2657,8 +2657,8 @@
       },
       {
         "lap": 29,
-        "start": 2966.441,
-        "time": 96.29,
+        "start": 2967.392,
+        "time": 96.39,
         "compound": "M",
         "tyreAge": 9,
         "pitIn": false,
@@ -2666,8 +2666,8 @@
       },
       {
         "lap": 30,
-        "start": 3062.731,
-        "time": 96.294,
+        "start": 3063.782,
+        "time": 96.236,
         "compound": "M",
         "tyreAge": 10,
         "pitIn": false,
@@ -2675,8 +2675,8 @@
       },
       {
         "lap": 31,
-        "start": 3159.026,
-        "time": 96.062,
+        "start": 3160.018,
+        "time": 96.314,
         "compound": "M",
         "tyreAge": 11,
         "pitIn": false,
@@ -2684,8 +2684,8 @@
       },
       {
         "lap": 32,
-        "start": 3255.088,
-        "time": 96.38,
+        "start": 3256.332,
+        "time": 96.76,
         "compound": "M",
         "tyreAge": 12,
         "pitIn": false,
@@ -2693,8 +2693,8 @@
       },
       {
         "lap": 33,
-        "start": 3351.468,
-        "time": 96.757,
+        "start": 3353.092,
+        "time": 96.29,
         "compound": "M",
         "tyreAge": 13,
         "pitIn": false,
@@ -2702,8 +2702,8 @@
       },
       {
         "lap": 34,
-        "start": 3448.225,
-        "time": 96.803,
+        "start": 3449.382,
+        "time": 96.792,
         "compound": "M",
         "tyreAge": 14,
         "pitIn": false,
@@ -2711,7 +2711,7 @@
       },
       {
         "lap": 35,
-        "start": 3545.027,
+        "start": 3546.174,
         "time": 96.844,
         "compound": "M",
         "tyreAge": 15,
@@ -2720,8 +2720,8 @@
       },
       {
         "lap": 36,
-        "start": 3641.871,
-        "time": 96.937,
+        "start": 3643.018,
+        "time": 96.696,
         "compound": "M",
         "tyreAge": 16,
         "pitIn": false,
@@ -2729,7 +2729,7 @@
       },
       {
         "lap": 37,
-        "start": 3738.809,
+        "start": 3739.714,
         "time": 97.017,
         "compound": "M",
         "tyreAge": 17,
@@ -2738,7 +2738,7 @@
       },
       {
         "lap": 38,
-        "start": 3835.826,
+        "start": 3836.731,
         "time": 97.113,
         "compound": "M",
         "tyreAge": 18,
@@ -2747,7 +2747,7 @@
       },
       {
         "lap": 39,
-        "start": 3932.939,
+        "start": 3933.845,
         "time": 96.983,
         "compound": "M",
         "tyreAge": 19,
@@ -2756,7 +2756,7 @@
       },
       {
         "lap": 40,
-        "start": 4029.923,
+        "start": 4030.828,
         "time": 97.172,
         "compound": "M",
         "tyreAge": 20,
@@ -2765,7 +2765,7 @@
       },
       {
         "lap": 41,
-        "start": 4127.095,
+        "start": 4128.0,
         "time": 97.4,
         "compound": "M",
         "tyreAge": 21,
@@ -2774,7 +2774,7 @@
       },
       {
         "lap": 42,
-        "start": 4224.494,
+        "start": 4225.4,
         "time": 97.276,
         "compound": "M",
         "tyreAge": 22,
@@ -2783,7 +2783,7 @@
       },
       {
         "lap": 43,
-        "start": 4321.77,
+        "start": 4322.675,
         "time": 97.21,
         "compound": "M",
         "tyreAge": 23,
@@ -2792,7 +2792,7 @@
       },
       {
         "lap": 44,
-        "start": 4418.98,
+        "start": 4419.886,
         "time": 97.598,
         "compound": "M",
         "tyreAge": 24,
@@ -2801,7 +2801,7 @@
       },
       {
         "lap": 45,
-        "start": 4516.578,
+        "start": 4517.484,
         "time": 97.461,
         "compound": "M",
         "tyreAge": 25,
@@ -2810,7 +2810,7 @@
       },
       {
         "lap": 46,
-        "start": 4614.039,
+        "start": 4614.945,
         "time": 97.387,
         "compound": "M",
         "tyreAge": 26,
@@ -2819,7 +2819,7 @@
       },
       {
         "lap": 47,
-        "start": 4711.426,
+        "start": 4712.331,
         "time": 97.604,
         "compound": "M",
         "tyreAge": 27,
@@ -2828,7 +2828,7 @@
       },
       {
         "lap": 48,
-        "start": 4809.03,
+        "start": 4809.936,
         "time": 127.901,
         "compound": "M",
         "tyreAge": 28,
@@ -2837,8 +2837,8 @@
       },
       {
         "lap": 49,
-        "start": 4936.932,
-        "time": 117.535,
+        "start": 4937.837,
+        "time": 116.629,
         "compound": "M",
         "tyreAge": 29,
         "pitIn": false,
@@ -4023,7 +4023,7 @@
       {
         "lap": 30,
         "start": 3062.766,
-        "time": 96.466,
+        "time": 96.524,
         "compound": "M",
         "tyreAge": 10,
         "pitIn": false,
@@ -4031,8 +4031,8 @@
       },
       {
         "lap": 31,
-        "start": 3159.232,
-        "time": 96.544,
+        "start": 3159.291,
+        "time": 96.292,
         "compound": "M",
         "tyreAge": 11,
         "pitIn": false,
@@ -4040,8 +4040,8 @@
       },
       {
         "lap": 32,
-        "start": 3255.776,
-        "time": 96.99,
+        "start": 3255.583,
+        "time": 96.61,
         "compound": "M",
         "tyreAge": 12,
         "pitIn": false,
@@ -4049,8 +4049,8 @@
       },
       {
         "lap": 33,
-        "start": 3352.766,
-        "time": 96.52,
+        "start": 3352.193,
+        "time": 96.987,
         "compound": "M",
         "tyreAge": 13,
         "pitIn": false,
@@ -4058,8 +4058,8 @@
       },
       {
         "lap": 34,
-        "start": 3449.286,
-        "time": 97.022,
+        "start": 3449.18,
+        "time": 97.033,
         "compound": "M",
         "tyreAge": 14,
         "pitIn": false,
@@ -4067,7 +4067,7 @@
       },
       {
         "lap": 35,
-        "start": 3546.308,
+        "start": 3546.212,
         "time": 96.65,
         "compound": "M",
         "tyreAge": 15,
@@ -4076,8 +4076,8 @@
       },
       {
         "lap": 36,
-        "start": 3642.958,
-        "time": 96.926,
+        "start": 3642.863,
+        "time": 97.167,
         "compound": "M",
         "tyreAge": 16,
         "pitIn": false,
@@ -4085,7 +4085,7 @@
       },
       {
         "lap": 37,
-        "start": 3739.885,
+        "start": 3740.03,
         "time": 97.571,
         "compound": "M",
         "tyreAge": 17,
@@ -4094,7 +4094,7 @@
       },
       {
         "lap": 38,
-        "start": 3837.455,
+        "start": 3837.601,
         "time": 97.185,
         "compound": "M",
         "tyreAge": 18,
@@ -4103,7 +4103,7 @@
       },
       {
         "lap": 39,
-        "start": 3934.64,
+        "start": 3934.785,
         "time": 97.373,
         "compound": "M",
         "tyreAge": 19,
@@ -4112,7 +4112,7 @@
       },
       {
         "lap": 40,
-        "start": 4032.013,
+        "start": 4032.158,
         "time": 97.331,
         "compound": "M",
         "tyreAge": 20,
@@ -4121,7 +4121,7 @@
       },
       {
         "lap": 41,
-        "start": 4129.343,
+        "start": 4129.489,
         "time": 97.435,
         "compound": "M",
         "tyreAge": 21,
@@ -4130,7 +4130,7 @@
       },
       {
         "lap": 42,
-        "start": 4226.779,
+        "start": 4226.924,
         "time": 97.738,
         "compound": "M",
         "tyreAge": 22,
@@ -4139,7 +4139,7 @@
       },
       {
         "lap": 43,
-        "start": 4324.517,
+        "start": 4324.663,
         "time": 96.924,
         "compound": "M",
         "tyreAge": 23,
@@ -4148,7 +4148,7 @@
       },
       {
         "lap": 44,
-        "start": 4421.441,
+        "start": 4421.587,
         "time": 97.508,
         "compound": "M",
         "tyreAge": 24,
@@ -4157,7 +4157,7 @@
       },
       {
         "lap": 45,
-        "start": 4518.949,
+        "start": 4519.094,
         "time": 97.605,
         "compound": "M",
         "tyreAge": 25,
@@ -4166,7 +4166,7 @@
       },
       {
         "lap": 46,
-        "start": 4616.554,
+        "start": 4616.7,
         "time": 98.039,
         "compound": "M",
         "tyreAge": 26,
@@ -4175,7 +4175,7 @@
       },
       {
         "lap": 47,
-        "start": 4714.593,
+        "start": 4714.739,
         "time": 97.457,
         "compound": "M",
         "tyreAge": 27,
@@ -4184,7 +4184,7 @@
       },
       {
         "lap": 48,
-        "start": 4812.05,
+        "start": 4812.196,
         "time": 128.011,
         "compound": "M",
         "tyreAge": 28,
@@ -4193,8 +4193,8 @@
       },
       {
         "lap": 49,
-        "start": 4940.061,
-        "time": 115.305,
+        "start": 4940.207,
+        "time": 115.16,
         "compound": "M",
         "tyreAge": 29,
         "pitIn": false,
@@ -4502,7 +4502,7 @@
       {
         "lap": 33,
         "start": 3355.872,
-        "time": 96.912,
+        "time": 97.338,
         "compound": "M",
         "tyreAge": 13,
         "pitIn": false,
@@ -4510,8 +4510,8 @@
       },
       {
         "lap": 34,
-        "start": 3452.784,
-        "time": 96.703,
+        "start": 3453.21,
+        "time": 96.979,
         "compound": "M",
         "tyreAge": 14,
         "pitIn": false,
@@ -4519,8 +4519,8 @@
       },
       {
         "lap": 35,
-        "start": 3549.488,
-        "time": 97.099,
+        "start": 3550.19,
+        "time": 96.926,
         "compound": "M",
         "tyreAge": 15,
         "pitIn": false,
@@ -4528,8 +4528,8 @@
       },
       {
         "lap": 36,
-        "start": 3646.587,
-        "time": 97.235,
+        "start": 3647.116,
+        "time": 97.576,
         "compound": "M",
         "tyreAge": 16,
         "pitIn": false,
@@ -4537,8 +4537,8 @@
       },
       {
         "lap": 37,
-        "start": 3743.822,
-        "time": 96.915,
+        "start": 3744.692,
+        "time": 96.364,
         "compound": "M",
         "tyreAge": 17,
         "pitIn": false,
@@ -4546,8 +4546,8 @@
       },
       {
         "lap": 38,
-        "start": 3840.737,
-        "time": 97.456,
+        "start": 3841.056,
+        "time": 97.252,
         "compound": "M",
         "tyreAge": 18,
         "pitIn": false,
@@ -4555,8 +4555,8 @@
       },
       {
         "lap": 39,
-        "start": 3938.194,
-        "time": 97.524,
+        "start": 3938.308,
+        "time": 97.262,
         "compound": "M",
         "tyreAge": 19,
         "pitIn": false,
@@ -4564,7 +4564,7 @@
       },
       {
         "lap": 40,
-        "start": 4035.718,
+        "start": 4035.57,
         "time": 98.017,
         "compound": "M",
         "tyreAge": 20,
@@ -4573,7 +4573,7 @@
       },
       {
         "lap": 41,
-        "start": 4133.735,
+        "start": 4133.587,
         "time": 97.88,
         "compound": "M",
         "tyreAge": 21,
@@ -4582,7 +4582,7 @@
       },
       {
         "lap": 42,
-        "start": 4231.615,
+        "start": 4231.468,
         "time": 97.544,
         "compound": "M",
         "tyreAge": 22,
@@ -4591,7 +4591,7 @@
       },
       {
         "lap": 43,
-        "start": 4329.159,
+        "start": 4329.012,
         "time": 97.607,
         "compound": "M",
         "tyreAge": 23,
@@ -4600,8 +4600,8 @@
       },
       {
         "lap": 44,
-        "start": 4426.766,
-        "time": 98.113,
+        "start": 4426.618,
+        "time": 97.653,
         "compound": "M",
         "tyreAge": 24,
         "pitIn": false,
@@ -4609,8 +4609,8 @@
       },
       {
         "lap": 45,
-        "start": 4524.879,
-        "time": 97.443,
+        "start": 4524.271,
+        "time": 97.901,
         "compound": "M",
         "tyreAge": 25,
         "pitIn": false,
@@ -4618,7 +4618,7 @@
       },
       {
         "lap": 46,
-        "start": 4622.321,
+        "start": 4622.172,
         "time": 97.701,
         "compound": "M",
         "tyreAge": 26,
@@ -4627,7 +4627,7 @@
       },
       {
         "lap": 47,
-        "start": 4720.023,
+        "start": 4719.873,
         "time": 98.09,
         "compound": "M",
         "tyreAge": 27,
@@ -4636,7 +4636,7 @@
       },
       {
         "lap": 48,
-        "start": 4818.112,
+        "start": 4817.963,
         "time": 128.08,
         "compound": "M",
         "tyreAge": 28,
@@ -4645,8 +4645,8 @@
       },
       {
         "lap": 49,
-        "start": 4946.192,
-        "time": 113.674,
+        "start": 4946.043,
+        "time": 113.823,
         "compound": "M",
         "tyreAge": 29,
         "pitIn": false,
@@ -6555,7 +6555,7 @@
       {
         "lap": 39,
         "start": 3938.217,
-        "time": 96.952,
+        "time": 97.214,
         "compound": "H",
         "tyreAge": 17,
         "pitIn": false,
@@ -6563,8 +6563,8 @@
       },
       {
         "lap": 40,
-        "start": 4035.169,
-        "time": 97.109,
+        "start": 4035.431,
+        "time": 97.362,
         "compound": "H",
         "tyreAge": 18,
         "pitIn": false,
@@ -6572,8 +6572,8 @@
       },
       {
         "lap": 41,
-        "start": 4132.278,
-        "time": 97.016,
+        "start": 4132.793,
+        "time": 97.251,
         "compound": "H",
         "tyreAge": 19,
         "pitIn": false,
@@ -6581,8 +6581,8 @@
       },
       {
         "lap": 42,
-        "start": 4229.294,
-        "time": 96.878,
+        "start": 4230.044,
+        "time": 96.893,
         "compound": "H",
         "tyreAge": 20,
         "pitIn": false,
@@ -6590,8 +6590,8 @@
       },
       {
         "lap": 43,
-        "start": 4326.171,
-        "time": 97.66,
+        "start": 4326.938,
+        "time": 97.004,
         "compound": "H",
         "tyreAge": 21,
         "pitIn": false,
@@ -6599,8 +6599,8 @@
       },
       {
         "lap": 44,
-        "start": 4423.831,
-        "time": 97.402,
+        "start": 4423.941,
+        "time": 97.017,
         "compound": "H",
         "tyreAge": 22,
         "pitIn": false,
@@ -6608,8 +6608,8 @@
       },
       {
         "lap": 45,
-        "start": 4521.233,
-        "time": 97.111,
+        "start": 4520.958,
+        "time": 97.191,
         "compound": "H",
         "tyreAge": 23,
         "pitIn": false,
@@ -6617,8 +6617,8 @@
       },
       {
         "lap": 46,
-        "start": 4618.344,
-        "time": 97.128,
+        "start": 4618.149,
+        "time": 97.493,
         "compound": "H",
         "tyreAge": 24,
         "pitIn": false,
@@ -6626,8 +6626,8 @@
       },
       {
         "lap": 47,
-        "start": 4715.472,
-        "time": 96.901,
+        "start": 4715.641,
+        "time": 97.621,
         "compound": "H",
         "tyreAge": 25,
         "pitIn": false,
@@ -6635,8 +6635,8 @@
       },
       {
         "lap": 48,
-        "start": 4812.373,
-        "time": 128.266,
+        "start": 4813.262,
+        "time": 127.867,
         "compound": "H",
         "tyreAge": 26,
         "pitIn": false,
@@ -6644,8 +6644,8 @@
       },
       {
         "lap": 49,
-        "start": 4940.639,
-        "time": 115.627,
+        "start": 4941.129,
+        "time": 116.037,
         "compound": "H",
         "tyreAge": 27,
         "pitIn": false,
@@ -6653,7 +6653,7 @@
       },
       {
         "lap": 50,
-        "start": 5056.266,
+        "start": 5057.166,
         "time": 128.191,
         "compound": "H",
         "tyreAge": 28,
@@ -7052,7 +7052,7 @@
       {
         "lap": 44,
         "start": 4426.757,
-        "time": 97.313,
+        "time": 97.773,
         "compound": "H",
         "tyreAge": 22,
         "pitIn": false,
@@ -7060,8 +7060,8 @@
       },
       {
         "lap": 45,
-        "start": 4524.07,
-        "time": 97.531,
+        "start": 4524.53,
+        "time": 97.073,
         "compound": "H",
         "tyreAge": 23,
         "pitIn": false,
@@ -7069,7 +7069,7 @@
       },
       {
         "lap": 46,
-        "start": 4621.601,
+        "start": 4621.603,
         "time": 97.965,
         "compound": "H",
         "tyreAge": 24,
@@ -7078,7 +7078,7 @@
       },
       {
         "lap": 47,
-        "start": 4719.566,
+        "start": 4719.567,
         "time": 97.241,
         "compound": "H",
         "tyreAge": 25,
@@ -7087,7 +7087,7 @@
       },
       {
         "lap": 48,
-        "start": 4816.807,
+        "start": 4816.808,
         "time": 127.764,
         "compound": "H",
         "tyreAge": 26,
@@ -7096,8 +7096,8 @@
       },
       {
         "lap": 49,
-        "start": 4944.571,
-        "time": 114.396,
+        "start": 4944.572,
+        "time": 114.394,
         "compound": "H",
         "tyreAge": 27,
         "pitIn": false,
